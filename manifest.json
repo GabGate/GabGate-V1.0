@@ -1,0 +1,15 @@
+{
+  "name": "GabGate Soccer Analyzer v1.0",
+  "short_name": "GabGate",
+  "description": "v1.0 — Dixon-Coles xG Engine, 1X2/O-U/BTTS/AH Markets, 60+ Leagues, H2H & Trap Detection",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0A1410",
+  "theme_color": "#0A1410",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["sports", "utilities"]
+}

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GabGate v1.0 — SOP &amp; User Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap');
+:root {
+  --navy:#0A1410; --blue:#163428; --accent:#F5A623; --accent2:#FFC656; --purple:#7C5CFF;
+  --green:#16A34A; --amber:#D97706; --red:#DC2626;
+  --lgray:#F4FAF6; --mgray:#D7E5DC; --dgray:#5B7A6B; --text:#16241D;
+  --white:#fff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family:'Inter',sans-serif; background:#F7FBF8; color:var(--text); font-size:14px; line-height:1.7; }
+@media print { body{background:#fff} .no-print{display:none!important} section{break-inside:avoid} }
+
+.topbar { position:sticky; top:0; z-index:100; background:var(--navy); display:flex; align-items:center; justify-content:space-between; padding:12px 32px; border-bottom:3px solid var(--accent); }
+.topbar h1 { font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:800; color:#fff; letter-spacing:.5px; }
+.topbar span { font-size:12px; color:var(--accent); font-weight:600; }
+.print-btn { background:var(--accent); color:var(--navy); border:none; padding:7px 18px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer; font-family:'Barlow Condensed',sans-serif; letter-spacing:.5px; }
+.print-btn:hover { background:var(--accent2); }
+
+.container { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+
+.cover { background:var(--navy); border-radius:16px; padding:60px 48px; text-align:center; margin-bottom:48px; border:1px solid var(--blue); }
+.cover .ball { font-size:64px; margin-bottom:16px; }
+.cover h1 { font-family:'Barlow Condensed',sans-serif; font-size:48px; font-weight:800; color:#fff; margin-bottom:8px; letter-spacing:.5px; }
+.cover .sub { font-size:18px; color:var(--accent); margin-bottom:12px; font-family:'Barlow Condensed',sans-serif; font-weight:600; }
+.cover .meta { font-size:13px; color:var(--mgray); }
+.cover .disclaimer { margin-top:20px; font-size:12px; color:#9DBBA9; font-style:italic; border-top:1px solid var(--blue); padding-top:16px; }
+
+.toc { background:#fff; border:1px solid var(--mgray); border-radius:12px; padding:28px 32px; margin-bottom:48px; }
+.toc h2 { font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:800; color:var(--navy); margin-bottom:16px; border-bottom:2px solid var(--accent); padding-bottom:8px; }
+.toc ol { padding-left:20px; }
+.toc li { margin:6px 0; }
+.toc a { color:var(--blue); text-decoration:none; font-size:14px; font-weight:500; }
+.toc a:hover { color:var(--accent); }
+
+section { background:#fff; border:1px solid var(--mgray); border-radius:12px; padding:36px 40px; margin-bottom:32px; }
+section h2.sec-title { font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:800; color:var(--navy); border-bottom:3px solid var(--accent); padding-bottom:10px; margin-bottom:24px; display:flex; align-items:center; gap:10px; }
+section h2.sec-title .sec-num { background:var(--navy); color:var(--accent); font-size:16px; font-weight:800; padding:3px 10px; border-radius:6px; font-family:'Barlow Condensed',sans-serif; }
+h3.sub-title { font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:700; color:var(--blue); margin:24px 0 10px; text-transform:uppercase; letter-spacing:.4px; }
+p { margin-bottom:12px; color:var(--text); line-height:1.75; }
+strong.hl { color:var(--blue); }
+
+.callout { display:flex; gap:12px; align-items:flex-start; padding:14px 18px; border-radius:8px; margin:16px 0; font-size:13px; }
+.callout.blue { background:#EEF2FF; border-left:4px solid var(--purple); }
+.callout.amber { background:#FFFBEB; border-left:4px solid var(--amber); }
+.callout.red { background:#FEF2F2; border-left:4px solid var(--red); }
+.callout.green { background:#ECFDF5; border-left:4px solid var(--green); }
+.callout.purple { background:#F5F3FF; border-left:4px solid var(--purple); }
+.callout.navy { background:var(--lgray); border-left:4px solid var(--navy); }
+.callout-icon { font-size:18px; flex-shrink:0; margin-top:1px; }
+.callout-body strong { display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; margin-bottom:3px; color:var(--navy); }
+
+.tbl-wrap { overflow-x:auto; margin:16px 0 24px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+thead tr { background:var(--navy); }
+thead th { color:#fff; font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; padding:10px 14px; text-align:left; letter-spacing:.3px; }
+tbody tr:nth-child(even) { background:#F8FCF9; }
+tbody tr:nth-child(odd) { background:#fff; }
+tbody td { padding:9px 14px; border-bottom:1px solid #E2EDE5; vertical-align:top; line-height:1.5; }
+tbody tr:hover { background:#F0FBF4; }
+.badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:700; font-family:'Barlow Condensed',sans-serif; letter-spacing:.4px; }
+.badge-green { background:#D1FAE5; color:#065F46; }
+.badge-amber { background:#FEF3C7; color:#92400E; }
+.badge-red { background:#FEE2E2; color:#991B1B; }
+.badge-blue { background:#DBEAFE; color:#1E40AF; }
+.badge-purple { background:#EDE9FE; color:#5B21B6; }
+.badge-gray { background:#F1F5F9; color:#475569; }
+
+.steps { counter-reset:step; display:flex; flex-direction:column; gap:16px; margin:16px 0; }
+.step { display:flex; gap:16px; align-items:flex-start; }
+.step-num { width:32px; height:32px; border-radius:50%; background:var(--navy); color:var(--accent); font-family:'Barlow Condensed',sans-serif; font-size:16px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+.step-body { flex:1; }
+.step-body strong { display:block; font-weight:600; color:var(--navy); margin-bottom:4px; font-size:14px; }
+.step-body p { margin:0; font-size:13px; color:var(--dgray); }
+
+ul.guide-list { padding-left:0; list-style:none; margin:10px 0 16px; }
+ul.guide-list li { padding:5px 0 5px 22px; position:relative; font-size:13px; color:var(--text); line-height:1.6; }
+ul.guide-list li::before { content:'▸'; position:absolute; left:0; color:var(--accent); font-size:12px; top:6px; }
+
+.decision-grid { display:grid; grid-template-columns:1fr 1fr 2fr; gap:0; border:1px solid var(--mgray); border-radius:8px; overflow:hidden; margin:16px 0; }
+.decision-grid .dg-hdr { background:var(--navy); color:#fff; font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; padding:10px 14px; letter-spacing:.3px; }
+.decision-grid .dg-cell { padding:10px 14px; border-bottom:1px solid #E2EDE5; font-size:13px; line-height:1.5; }
+.decision-grid .dg-cell:nth-child(odd) { background:#F8FCF9; }
+
+.formula-box { background:var(--navy); color:#E8F5ED; border-radius:10px; padding:20px 24px; margin:16px 0; font-family:'JetBrains Mono','Courier New',monospace; font-size:13px; line-height:1.9; overflow-x:auto; white-space:pre-wrap; }
+.formula-box .fc { color:var(--accent2); }
+.formula-box .fp { color:#7DE8B0; }
+.formula-box .fcomment { color:#7E9C8C; font-style:italic; }
+
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:16px 0; }
+@media (max-width:700px) { .two-col { grid-template-columns:1fr; } .decision-grid { grid-template-columns:1fr; } }
+
+.league-tier-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; margin:16px 0; }
+.league-tier-card { background:#F8FCF9; border:1px solid var(--mgray); border-radius:8px; padding:12px 14px; }
+.league-tier-card .lt-title { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; color:var(--navy); margin-bottom:4px; }
+.league-tier-card .lt-sub { font-size:11.5px; color:var(--dgray); }
+
+.footer-note { text-align:center; padding:30px 0 10px; font-size:12px; color:var(--dgray); }
+</style>
+</head>
+<body>
+
+<div class="topbar no-print">
+  <h1>⚽ GabGate v1.0 — SOP &amp; User Guide</h1>
+  <button class="print-btn" onclick="window.print()">🖨 Print / Save PDF</button>
+</div>
+
+<div class="container">
+
+  <div class="cover">
+    <div class="ball">⚽</div>
+    <h1>GABGATE</h1>
+    <div class="sub">Soccer Matchup Analyzer v1.0 — Standard Operating Procedure &amp; User Guide</div>
+    <div class="meta">Dixon-Coles xG Engine · 78 Leagues &amp; Competitions · 1X2 / O-U / BTTS / AH / Correct Score</div>
+    <div class="disclaimer">This document explains how GabGate works, how to use it correctly, and the precise mathematical model behind every number it produces. GabGate is a statistical decision-support tool, not a guaranteed-outcome predictor. Always gamble responsibly.</div>
+  </div>
+
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#sec1">What Is GabGate</a></li>
+      <li><a href="#sec2">The Engine — Dixon-Coles Bivariate Poisson Model</a></li>
+      <li><a href="#sec3">Data Inputs — What to Enter &amp; Where to Find It</a></li>
+      <li><a href="#sec4">Step-by-Step Workflow</a></li>
+      <li><a href="#sec5">League Database &amp; Calibration</a></li>
+      <li><a href="#sec6">Market Glossary — Every Output Explained</a></li>
+      <li><a href="#sec7">The 12-Check Alert &amp; Trap System</a></li>
+      <li><a href="#sec8">Confidence Score &amp; Decision Framework</a></li>
+      <li><a href="#sec9">Live Half-Time Tracker</a></li>
+      <li><a href="#sec10">Value Bet Detector</a></li>
+      <li><a href="#sec11">Accuracy Benchmarks &amp; Known Limitations</a></li>
+      <li><a href="#sec12">Responsible Use &amp; Disclaimer</a></li>
+    </ol>
+  </div>
+
+  <section id="sec1">
+    <h2 class="sec-title"><span class="sec-num">1</span> What Is GabGate</h2>
+    <p>GabGate is a self-contained, installable Progressive Web App (PWA) that analyzes any soccer fixture — top-five European leagues, lower divisions, international tournaments, friendlies, women's football, and continental club competitions — and produces a full, internally consistent set of betting-market projections from a single statistical model.</p>
+    <p>Every number GabGate shows you — the 1X2 split, Over/Under lines, Both Teams To Score, Double Chance, Draw No Bet, Asian Handicap lean, clean sheet probability, and the top six most likely correct scores — is derived from <strong class="hl">one</strong> underlying probability grid. Nothing is independently guessed market-by-market. This matters: if the model says a match is 55% likely to go Over 2.5, the BTTS and correct-score numbers shown alongside it are mathematically required to agree with that same projection, not separately eyeballed.</p>
+    <div class="callout navy">
+      <span class="callout-icon">🎯</span>
+      <div class="callout-body"><strong>Design Philosophy</strong>
+      A punter doesn't need ten different opinions on one match — they need one rigorous model applied consistently, with full transparency into its assumptions, and an honest warning system for when the data itself is sending contradictory signals. That is what GabGate is built to do.</div>
+    </div>
+    <h3 class="sub-title">What GabGate Is NOT</h3>
+    <ul class="guide-list">
+      <li>It is not a guaranteed winner-picker. No publicly known model — including the proprietary models used inside sportsbooks themselves — beats the market consistently enough to remove risk.</li>
+      <li>It does not pull live data automatically. You enter recent match data yourself from a source you trust (FotMob, Sofascore, FBref, the league's official site, etc.) — this keeps the app fully offline-capable and puts you in full control of data quality.</li>
+      <li>It is not financial advice. Every probability is a statistical estimate built from a simplified model of a complex, human game.</li>
+    </ul>
+  </section>
+
+  <section id="sec2">
+    <h2 class="sec-title"><span class="sec-num">2</span> The Engine — Dixon-Coles Bivariate Poisson Model</h2>
+    <p>GabGate's core engine is the <strong class="hl">Dixon-Coles model</strong>, published by Mark Dixon and Stuart Coles in their 1997 paper <em>"Modelling Association Football Scores and Inefficiencies in the Football Betting Market"</em> (Journal of the Royal Statistical Society, Series C). Nearly three decades later it remains the academic and industry baseline that most commercial soccer-prediction systems are still built on or benchmarked against.</p>
+
+    <h3 class="sub-title">Why Poisson?</h3>
+    <p>Goals in football are comparatively rare events that occur largely independently of one another within a match (excluding momentum effects, which the model partially captures through the ρ correction below). This is precisely the situation the Poisson distribution was designed for: it describes the probability of a given number of independent events occurring in a fixed window, given a known average rate. If a team's expected goal rate is known, Poisson tells you the probability of them scoring exactly 0, 1, 2, 3... goals in that match.</p>
+
+    <h3 class="sub-title">Step 1 — Attack &amp; Defense Strength Ratings</h3>
+    <p>Each team's last 6 matches are pulled in, with goals-for (GF) and goals-against (GA) per match. These are <strong class="hl">recency-weighted</strong> — the most recent match counts roughly twice as much as the oldest one in the window — so a team's current form matters more than what they were doing six games ago.</p>
+    <div class="formula-box">
+<span class="fcomment">// Recency weights, most recent match first</span>
+<span class="fc">RECENCY_WEIGHTS</span> = [1.40, 1.25, 1.10, 0.95, 0.80, 0.70]
+
+<span class="fcomment">// Weighted average goals-for / goals-against</span>
+<span class="fc">weighted_GF</span> = Σ(GF<span class="fp">ᵢ</span> × weight<span class="fp">ᵢ</span>) / Σ(weight<span class="fp">ᵢ</span>)
+<span class="fc">weighted_GA</span> = Σ(GA<span class="fp">ᵢ</span> × weight<span class="fp">ᵢ</span>) / Σ(weight<span class="fp">ᵢ</span>)
+    </div>
+    <p>These weighted averages are then compared against a <strong class="hl">single neutral league-average baseline</strong> (the mean of the league's home and away scoring rates) to produce attack and defense strength ratios. Both teams are normalized on the exact same scale regardless of venue — this symmetry is what makes "Neutral Venue" mode mathematically valid: two teams with identical underlying form receive identical strength ratings before any home-advantage adjustment is applied.</p>
+    <div class="formula-box">
+<span class="fcomment">// League neutral baseline (average of home & away scoring rates)</span>
+<span class="fc">league_avg_GF</span> = (avg_home_GF + avg_away_GF) / 2
+<span class="fc">league_avg_GA</span> = (avg_home_GA + avg_away_GA) / 2
+
+<span class="fcomment">// Strength ratios — 1.0 = exactly league-average, &gt;1.0 = stronger</span>
+<span class="fc">attack_strength</span> = team_weighted_GF / league_avg_GF
+<span class="fc">defense_strength</span> = team_weighted_GA / league_avg_GA   <span class="fcomment">// lower = better defense</span>
+    </div>
+
+    <h3 class="sub-title">Step 2 — Expected Goals (xG) Per Side</h3>
+    <p>Each team's expected goals for this specific fixture combine their own attack strength with the <em>opponent's</em> defensive weakness, scaled back to real goal units by the league baseline. Home advantage — a well-documented, empirically real effect worth roughly 0.25–0.35 additional expected goals depending on the league — is then added as a single, isolated term.</p>
+    <div class="formula-box">
+<span class="fc">λ_home</span> = attack_strength_home × defense_strength_away × league_avg_GF + home_advantage
+<span class="fc">λ_away</span> = attack_strength_away × defense_strength_home × league_avg_GF
+
+<span class="fcomment">// home_advantage = 0 automatically when "Neutral Venue" is toggled on</span>
+    </div>
+
+    <h3 class="sub-title">Step 3 — Full Scoreline Probability Grid</h3>
+    <p>With λ_home and λ_away (the two teams' expected goals) established, GabGate builds a complete probability grid for every realistic scoreline from 0-0 up to 8-8 using the Poisson probability mass function for each side independently:</p>
+    <div class="formula-box">
+P(team scores <span class="fp">k</span> goals) = (e<span class="fp">^-λ</span> × λ<span class="fp">^k</span>) / k!
+
+P(score = x-y) = P(home scores x) × P(away scores y) × τ(x,y)
+    </div>
+    <p>A pure independent-Poisson model has one well-known flaw: it systematically <strong class="hl">under-predicts draws and over-predicts narrow 1-0/0-1 wins</strong>, because real match goals aren't perfectly independent — game-state effects (a team sitting back after going 1-0 up, for instance) create a small negative correlation concentrated specifically in low-scoring outcomes. Dixon and Coles solved this with a correction factor τ (tau), applied only to the four low-scoring cells:</p>
+    <div class="formula-box">
+τ(0,0) = 1 − (λ_home × λ_away × ρ)
+τ(0,1) = 1 + (λ_home × ρ)
+τ(1,0) = 1 + (λ_away × ρ)
+τ(1,1) = 1 − ρ
+τ(x,y) = 1   <span class="fcomment">// for all other scorelines</span>
+    </div>
+    <p>ρ (rho) is league-specific — GabGate uses values between <strong>-0.06 and -0.13</strong> depending on the competition, calibrated to how draw-prone and low-scoring that league typically runs (tighter, lower-scoring leagues get a more negative ρ; knockout/cup mode also pushes ρ further negative, reflecting the extra caution of two-legged and elimination football).</p>
+
+    <h3 class="sub-title">Step 4 — Every Market, From One Grid</h3>
+    <p>Once the 9×9 (0 to 8 goals each side) grid of scoreline probabilities is built and renormalized to sum to exactly 100%, every market is a straightforward summation over the relevant cells:</p>
+    <div class="formula-box">
+P(Home Win)  = Σ P(x,y) for all x &gt; y
+P(Draw)      = Σ P(x,y) for all x = y
+P(Away Win)  = Σ P(x,y) for all x &lt; y
+P(Over 2.5)  = Σ P(x,y) for all x+y &gt; 2.5
+P(BTTS-Yes)  = Σ P(x,y) for all x ≥ 1 AND y ≥ 1
+P(Clean Sheet, Home) = Σ P(x,0) for all x
+    </div>
+    <p>This is why GabGate's outputs are always internally consistent — there is no scenario where the Over 2.5 percentage and the BTTS percentage and the top-scoreline percentage contradict each other, because they're all read off the exact same grid.</p>
+  </section>
+
+  <section id="sec3">
+    <h2 class="sec-title"><span class="sec-num">3</span> Data Inputs — What to Enter &amp; Where to Find It</h2>
+    <p>GabGate is only as sharp as what you put into it. Below is exactly what each field does and the best free sources to pull it from.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Input</th><th>Required?</th><th>What It Does</th><th>Best Source</th></tr></thead>
+        <tbody>
+          <tr><td><strong>League / Competition</strong></td><td><span class="badge badge-red">Required</span></td><td>Sets the league-average goal rates, home-advantage size, and Dixon-Coles ρ used in every calculation</td><td>Know the competition before you start</td></tr>
+          <tr><td><strong>Knockout / Cup Mode</strong></td><td>Toggle</td><td>Applies a direct ~10% goal-output dampener plus a more negative ρ for tighter, cup-style football</td><td>You know the fixture type</td></tr>
+          <tr><td><strong>Neutral Venue</strong></td><td>Toggle</td><td>Zeroes the home-advantage xG term for tournament matches at neutral grounds</td><td>You know the venue</td></tr>
+          <tr><td><strong>GF / GA (×6 per team)</strong></td><td><span class="badge badge-red">Required</span></td><td>Goals for/against in each of the last 6 matches — the core form data the entire model is built from</td><td>FotMob, Sofascore, FBref, league official site</td></tr>
+          <tr><td><strong>Venue (H/A/N)</strong></td><td>Optional</td><td>Flags whether each historical match was actually played home/away/neutral — powers the venue-sample integrity alert</td><td>Match report on any of the above</td></tr>
+          <tr><td><strong>xG± per match</strong></td><td>Optional, recommended</td><td>Actual goals scored minus that match's expected goals. Lets GabGate regress lucky/unlucky finishing streaks toward true chance quality</td><td>FotMob (shows match xG directly), Understat</td></tr>
+          <tr><td><strong>Days Rest (each side)</strong></td><td>Optional</td><td>A 2+ day rest gap between sides applies a small fatigue-based xG nudge to the better-rested side</td><td>Count days since each team's last match</td></tr>
+          <tr><td><strong>Key Players Out</strong></td><td>Optional</td><td>Each missing key player applies roughly -0.08 xG to that side's attack, capped at -0.35</td><td>Club official site, Sofascore lineup/injury pages</td></tr>
+          <tr><td><strong>Match Stakes / Motivation</strong></td><td>Optional</td><td>Title races and relegation six-pointers tighten projected goals ~7% both sides; dead rubbers reduce the unmotivated side ~15%</td><td>League table context, your own judgment</td></tr>
+          <tr><td><strong>Head-to-Head (×4)</strong></td><td>Optional</td><td>Nudges the goal-rate projection toward historical scoring patterns between these two specific sides, capped and auto-neutralised on overlap with input data</td><td>Match history on Sofascore/FotMob team pages</td></tr>
+          <tr><td><strong>Bookmaker Odds (1X2 + O/U 2.5)</strong></td><td>Optional</td><td>Activates the Value Bet Detector, comparing GabGate's fair probability against the bookmaker's overround-adjusted implied probability</td><td>Your sportsbook of choice (Bet365, Stake, football.com, etc.)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout amber">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-body"><strong>Garbage In, Garbage Out</strong>
+      The single biggest accuracy lever in GabGate is the quality of your 6-match GF/GA entry. A rushed or outdated form line will produce a confident-looking but wrong projection just as easily as a careless one — always pull from a source you trust and double-check the most recent 1-2 matches in particular, since they carry the heaviest recency weight.</div>
+    </div>
+  </section>
+
+  <section id="sec4">
+    <h2 class="sec-title"><span class="sec-num">4</span> Step-by-Step Workflow</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body"><strong>Select the League / Competition</strong>
+        <p>This single choice calibrates everything downstream. If the exact league isn't listed, use the closest comparable tier or the "Unknown / Other League" generic fallback rather than guessing with a mismatched league.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body"><strong>Set Knockout Mode &amp; Neutral Venue if applicable</strong>
+        <p>Get this right before entering form data — both toggles change how the engine interprets everything that follows.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body"><strong>Enter both teams' last 6 matches</strong>
+        <p>Most recent match in row 1. GF and GA are mandatory for every row — the Analyze button stays locked until both teams show a green "data complete" check.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body"><strong>Add context inputs if you have them</strong>
+        <p>Rest days, key absences, and match motivation are optional but meaningfully sharpen accuracy — especially for run-in title races, relegation six-pointers, and end-of-season dead rubbers.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body"><strong>Fill in Head-to-Head history if available</strong>
+        <p>Up to 4 recent meetings. Skip this for first-ever fixtures or where no relevant recent history exists.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body"><strong>Enter bookmaker odds if you want the Value Bet Detector active</strong>
+        <p>Optional — the rest of the analysis works fully without it.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body"><strong>Tap Analyze Fixture</strong>
+        <p>Review the full output top to bottom: 1X2, xG breakdown, every market card, the scoreline grid, Trap Risk %, Confidence %, and the full 12-check alert list — in that order, every time.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">8</div>
+        <div class="step-body"><strong>Save the pick</strong>
+        <p>Tap Save Pick to log it to your Picks tab for later reference and post-match review.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">9</div>
+        <div class="step-body"><strong>Confirm live at half-time</strong>
+        <p>Switch to the Live HT tab the moment the half-time whistle blows and enter the HT score, shots on target, and any red cards — this is GabGate's single most reliable confirmation signal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec5">
+    <h2 class="sec-title"><span class="sec-num">5</span> League Database &amp; Calibration</h2>
+    <p>GabGate ships with <strong class="hl">78 leagues and competitions</strong> pre-calibrated with realistic home/away goal-scoring rates, home-advantage size, and Dixon-Coles ρ values. Top-five European league figures are calibrated against recent real-season averages (e.g. Premier League and Ligue 1 running around 2.7–2.8 goals/game in the 2025-26 season); other leagues are calibrated against their well-documented historical scoring tendencies and tier-adjusted from there.</p>
+
+    <h3 class="sub-title">Coverage Breakdown</h3>
+    <div class="league-tier-grid">
+      <div class="league-tier-card"><div class="lt-title">🏆 Top 5 European Leagues</div><div class="lt-sub">Premier League, La Liga, Serie A, Bundesliga, Ligue 1</div></div>
+      <div class="league-tier-card"><div class="lt-title">🇬🇧 English Lower Divisions</div><div class="lt-sub">Championship, League One, League Two, National League, FA Cup, EFL Cup</div></div>
+      <div class="league-tier-card"><div class="lt-title">🌍 Other Major Europe</div><div class="lt-sub">Eredivisie, Primeira Liga, Belgian Pro League, Scottish Premiership, Süper Lig, and 15+ more</div></div>
+      <div class="league-tier-card"><div class="lt-title">🇪🇺 Elite Club Competitions</div><div class="lt-sub">UEFA Champions League, Europa League, Europa Conference League</div></div>
+      <div class="league-tier-card"><div class="lt-title">🌎 Americas</div><div class="lt-sub">MLS, Liga MX, Brasileirão A &amp; B, Argentina, Copa Libertadores, Copa Sudamericana, Chile, Colombia</div></div>
+      <div class="league-tier-card"><div class="lt-title">🌏 Asia</div><div class="lt-sub">J1 League, K League 1, Chinese Super League, Saudi Pro League, Indian Super League, A-League, AFC Champions League Elite</div></div>
+      <div class="league-tier-card"><div class="lt-title">🌍 Africa</div><div class="lt-sub">Egyptian Premier League, South African Premiership, Botola, CAF Champions League, NPFL</div></div>
+      <div class="league-tier-card"><div class="lt-title">🏳️ International</div><div class="lt-sub">World Cup, World Cup Qualifiers, EUROs, Nations League, Copa América, AFCON, Olympics, Friendlies</div></div>
+      <div class="league-tier-card"><div class="lt-title">♀️ Women's Football</div><div class="lt-sub">WSL, NWSL, FIFA Women's World Cup, UEFA Women's Champions League</div></div>
+      <div class="league-tier-card"><div class="lt-title">🔻 Lower-Tier / Generic</div><div class="lt-sub">Semi-pro and unlisted-league fallback presets for any fixture not explicitly covered</div></div>
+    </div>
+
+    <h3 class="sub-title">Sample Calibration Table</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Competition</th><th>Avg Goals/Game</th><th>Home Adv (xG)</th><th>Dixon-Coles ρ</th></tr></thead>
+        <tbody>
+          <tr><td>Premier League</td><td>2.75</td><td>+0.33</td><td>-0.08</td></tr>
+          <tr><td>Bundesliga</td><td>2.98</td><td>+0.34</td><td>-0.07</td></tr>
+          <tr><td>Serie A</td><td>2.66</td><td>+0.30</td><td>-0.10</td></tr>
+          <tr><td>EFL League Two</td><td>2.50</td><td>+0.26</td><td>-0.10</td></tr>
+          <tr><td>Brasileirão Série A</td><td>2.47</td><td>+0.35</td><td>-0.10</td></tr>
+          <tr><td>UEFA Champions League</td><td>2.84</td><td>+0.28</td><td>-0.07</td></tr>
+          <tr><td>FIFA World Cup (neutral)</td><td>2.55</td><td>+0.15*</td><td>-0.09</td></tr>
+          <tr><td>Nigerian Professional League</td><td>2.05</td><td>+0.30</td><td>-0.13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--dgray)">*Automatically reduced to 0 when Neutral Venue is toggled on for a specific match.</p>
+  </section>
+
+  <section id="sec6">
+    <h2 class="sec-title"><span class="sec-num">6</span> Market Glossary — Every Output Explained</h2>
+    <div class="decision-grid">
+      <div class="dg-hdr">Market</div><div class="dg-hdr">Also Known As</div><div class="dg-hdr">What It Means</div>
+      <div class="dg-cell"><strong>1X2</strong></div><div class="dg-cell">Match Result, Full-Time Result</div><div class="dg-cell">Three-way market: Home win (1), Draw (X), or Away win (2). The foundation market every other lean is built from.</div>
+      <div class="dg-cell"><strong>Double Chance</strong></div><div class="dg-cell">1X, X2, 12</div><div class="dg-cell">Covers two of the three 1X2 outcomes in a single bet. Lower payout than a straight win, but meaningfully lower variance — useful in draw-prone or tightly-matched fixtures.</div>
+      <div class="dg-cell"><strong>Draw No Bet (DNB)</strong></div><div class="dg-cell">Tie No Bet</div><div class="dg-cell">Stake is refunded if the match ends in a draw; otherwise resolves on the winning side. Functionally removes draw risk from a straight-win bet.</div>
+      <div class="dg-cell"><strong>Over/Under (O/U)</strong></div><div class="dg-cell">Totals, Goal Line</div><div class="dg-cell">Whether the combined final-score goal total is above or below a stated line (commonly 2.5). GabGate shows 0.5 through 4.5 lines.</div>
+      <div class="dg-cell"><strong>BTTS</strong></div><div class="dg-cell">Both Teams To Score, GG/NG</div><div class="dg-cell">Yes if both sides score at least one goal each; No if either side is shut out.</div>
+      <div class="dg-cell"><strong>Asian Handicap</strong></div><div class="dg-cell">AH, Spread</div><div class="dg-cell">A virtual goal-start applied to the weaker side to level a mismatched fixture. GabGate calculates a goal-supremacy figure (λ_home − λ_away) and suggests an appropriate line.</div>
+      <div class="dg-cell"><strong>Correct Score</strong></div><div class="dg-cell">Exact Score</div><div class="dg-cell">The precise final scoreline — inherently the hardest market in football to hit consistently. GabGate shows its top 6 most probable scorelines rather than pretending to have one confident exact-score pick.</div>
+      <div class="dg-cell"><strong>Clean Sheet</strong></div><div class="dg-cell">CS, Shutout</div><div class="dg-cell">Probability a given side concedes zero goals in the match.</div>
+      <div class="dg-cell"><strong>Team Total Goals</strong></div><div class="dg-cell">Player/Team Props base</div><div class="dg-cell">Over/Under lines applied to one team's goals specifically, rather than the match total.</div>
+    </div>
+  </section>
+
+  <section id="sec7">
+    <h2 class="sec-title"><span class="sec-num">7</span> The 12-Check Alert &amp; Trap System</h2>
+    <p>Every analysis run automatically executes 12 independent checks against the data you entered. The ratio of WARN-level results to total checks run determines the <strong class="hl">Trap Risk %</strong> shown on the results page — a high Trap Risk means the alert system has found genuinely contradictory signals in your data, and no single lean from that analysis should be trusted blindly.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Check</th><th>What It Catches</th></tr></thead>
+        <tbody>
+          <tr><td>1–2</td><td>xG Divergence (each side)</td><td>A team's actual goals scored running well above or below their expected-goals quality — a sign of unsustainable finishing form due for regression</td></tr>
+          <tr><td>3</td><td>Blowout In Sample</td><td>A 4+ goal margin sitting inside the 6-game window that could be distorting the average (red card, dead rubber, cup mismatch)</td></tr>
+          <tr><td>4–5</td><td>Venue Sample Integrity (each side)</td><td>Flags when a team's "home form" sample actually contains too many away/neutral fixtures, or vice versa</td></tr>
+          <tr><td>6</td><td>Defense-Attack Conflict</td><td>One side has a strong recent clean-sheet rate, yet the model is still projecting a high-scoring match — worth reconciling before trusting an Over lean</td></tr>
+          <tr><td>7</td><td>Scoring Droughts</td><td>Either side failing to score in 50%+ of recent matches — elevates risk on BTTS-Yes and Over bets</td></tr>
+          <tr><td>8</td><td>Form Mismatch</td><td>A large gap in recent win rates between the two sides — verify it isn't inflated by a soft recent fixture list</td></tr>
+          <tr><td>9</td><td>Ultra-Low/High Scoring Projection</td><td>Flags when combined projected xG is unusually low (≤1.8) or high (≥3.6) for extra context</td></tr>
+          <tr><td>10</td><td>H2H Overlap Detection</td><td>Detects when entered H2H results overlap with your last-6-matches data (common in two-legged knockout ties) and neutralises the H2H goal-rate nudge to avoid double-counting</td></tr>
+          <tr><td>11</td><td>Missing Data Caution</td><td>Flags when no xG± data was entered at all, meaning the model is relying purely on raw results with more luck/variance noise</td></tr>
+          <tr><td>12</td><td>Value-vs-Odds &amp; Draw-Prone Conditions</td><td>Surfaces detected betting value against entered bookmaker odds, and flags classic draw-conducive conditions (even form, similar xG, modest combined scoring)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout red">
+      <span class="callout-icon">🚨</span>
+      <div class="callout-body"><strong>Trap Risk ≥ 55%</strong>
+      The main suggestion banner switches to a hard warning and stops endorsing any specific lean. Treat this as the system telling you the data quality or match context is too contradictory to call confidently pre-game.</div>
+    </div>
+  </section>
+
+  <section id="sec8">
+    <h2 class="sec-title"><span class="sec-num">8</span> Confidence Score &amp; Decision Framework</h2>
+    <p>The Confidence % is calculated from the model's own conviction (how decisively the 1X2 probability split favors one outcome), boosted by data-quality bonuses (xG± data present on both sides, sufficient H2H history), and reduced by the alert system's warning count.</p>
+    <div class="formula-box">
+<span class="fc">confidence</span> = (top_1X2_probability × 100 × 0.85)
+                + 6  <span class="fcomment">// if both sides have 3+ matches of xG± data</span>
+                + 3  <span class="fcomment">// if 2+ H2H matches entered</span>
+                − (warning_count × 5)
+<span class="fcomment">// clamped between 8% and 95%</span>
+    </div>
+
+    <h3 class="sub-title">How To Read The Combination</h3>
+    <div class="decision-grid">
+      <div class="dg-hdr">Trap Risk</div><div class="dg-hdr">Confidence</div><div class="dg-hdr">Recommended Approach</div>
+      <div class="dg-cell"><span class="badge badge-green">Low (&lt;30%)</span></div><div class="dg-cell"><span class="badge badge-green">High (≥70%)</span></div><div class="dg-cell">Strongest combination GabGate produces — clean data, decisive model conviction. Still never risk more than your own staking plan allows.</div>
+      <div class="dg-cell"><span class="badge badge-green">Low (&lt;30%)</span></div><div class="dg-cell"><span class="badge badge-amber">Medium (55-70%)</span></div><div class="dg-cell">Clean data but a genuinely close match. Consider Double Chance or Draw No Bet over a straight 1X2 to reduce variance.</div>
+      <div class="dg-cell"><span class="badge badge-amber">Medium (30-55%)</span></div><div class="dg-cell">Any</div><div class="dg-cell">Review the specific alerts that fired before acting — the contradiction may be isolated to one market (e.g. defense-attack conflict only affects O/U, not 1X2).</div>
+      <div class="dg-cell"><span class="badge badge-red">High (≥55%)</span></div><div class="dg-cell">Any</div><div class="dg-cell">Treat all leans from this analysis with significant caution, or skip the fixture entirely. This is the system's strongest "don't force a bet here" signal.</div>
+    </div>
+  </section>
+
+  <section id="sec9">
+    <h2 class="sec-title"><span class="sec-num">9</span> Live Half-Time Tracker</h2>
+    <p>The Live HT tab is intentionally separate from the pre-game model — it exists to override pre-game projections with real, in-match evidence the moment it becomes available, which is always more reliable than any pre-match projection.</p>
+    <h3 class="sub-title">Signal Priority Order</h3>
+    <ol style="padding-left:20px;margin-bottom:14px">
+      <li style="margin-bottom:8px"><strong>Red cards</strong> — Always overrides every other signal. A numerical disadvantage fundamentally changes the game state; pre-game pace reads should be discarded entirely.</li>
+      <li style="margin-bottom:8px"><strong>Goalless HT + low combined shots on target (≤4)</strong> — The single most statistically reliable live Under signal in soccer.</li>
+      <li style="margin-bottom:8px"><strong>3+ goals already at HT</strong> — Strong Over confirmation; game state (chasing/protecting a lead) usually keeps the second half open too.</li>
+      <li style="margin-bottom:8px"><strong>2+ goal HT lead</strong> — Game-state risk cuts both ways: leading sides often sit deeper (suppressing further goals), but trailing sides sometimes push numbers forward (raising BTTS/Over risk).</li>
+    </ol>
+    <p>The projected full-time total is calculated from the empirical observation that first halves typically account for roughly 44% of total match goals (second halves run slightly higher-scoring on average, due to fatigue, more open space, and tactical substitutions), cross-checked against a shots-on-target pace signal.</p>
+  </section>
+
+  <section id="sec10">
+    <h2 class="sec-title"><span class="sec-num">10</span> Value Bet Detector</h2>
+    <p>When you enter decimal odds for Home/Draw/Away, GabGate strips the bookmaker's overround (built-in margin) to calculate the bookmaker's true, fair implied probability, then compares it directly against the model's own probability for that outcome.</p>
+    <div class="formula-box">
+<span class="fcomment">// Convert decimal odds to raw implied probability</span>
+<span class="fc">implied_prob</span> = 1 / decimal_odds
+
+<span class="fcomment">// Remove the bookmaker's overround (margin) across all 3 outcomes</span>
+<span class="fc">overround</span> = implied_home + implied_draw + implied_away
+<span class="fc">fair_prob</span> = implied_prob / overround
+
+<span class="fcomment">// Flag as value if model exceeds fair price by 5+ percentage points</span>
+<span class="fc">edge</span> = model_probability − fair_prob
+<span class="fp">IF edge ≥ 0.05 → flag as Value</span>
+    </div>
+    <div class="callout green">
+      <span class="callout-icon">💎</span>
+      <div class="callout-body"><strong>What "Value" Actually Means</strong>
+      A flagged edge means GabGate's model disagrees with the market's pricing by a meaningful margin — not that the outcome is guaranteed. Markets are generally efficient; persistent edges this large are uncommon and worth a second look at your own data quality before staking, not blind confidence.</div>
+    </div>
+  </section>
+
+  <section id="sec11">
+    <h2 class="sec-title"><span class="sec-num">11</span> Accuracy Benchmarks &amp; Known Limitations</h2>
+    <div class="callout green">
+      <span class="callout-icon">✅</span>
+      <div class="callout-body"><strong>What This Model Does Well</strong>
+      Dixon-Coles-family models are the published academic and industry baseline for soccer prediction. Independent published benchmarks show roughly 49–52% raw accuracy on 3-way (1X2) outcomes across top-five European leagues — and critically, accuracy rises to roughly 64–72% on the subset of matches where the model's own probability is ≥65% confident. This is exactly why GabGate surfaces a Confidence % rather than presenting every fixture as equally certain: the model is meaningfully more reliable on its high-conviction calls than on its toss-ups.</div>
+    </div>
+    <div class="callout amber">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-body"><strong>Known Limitations</strong>
+      <ul class="guide-list" style="margin-top:6px">
+        <li>A 6-game sample is still small. One red-card blowout or dead-rubber result can skew an average meaningfully.</li>
+        <li>No live injury-news feed, weather data, referee-tendency data, or set-piece-specific modelling.</li>
+        <li>Lower-tier and lower-division leagues have thinner real-world calibration data than the top 5 European leagues — treat those projections with somewhat wider error bars.</li>
+        <li>The draw outcome is structurally the hardest of the three 1X2 results to call precisely. Even the Dixon-Coles ρ correction only partially closes this gap versus pure independent Poisson.</li>
+        <li>The model has no awareness of tactical matchup specifics (a high press against a weak-passing-out-from-the-back side, for example) beyond what's reflected in recent goal numbers.</li>
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec12">
+    <h2 class="sec-title"><span class="sec-num">12</span> Responsible Use &amp; Disclaimer</h2>
+    <div class="callout red">
+      <span class="callout-icon">⚖️</span>
+      <div class="callout-body"><strong>Golden Rule</strong>
+      GabGate is a statistical decision-support tool, not a guaranteed-outcome predictor. No model — including the proprietary models used inside sportsbooks themselves — beats the betting market consistently enough to remove risk entirely. Treat every GabGate output as one structured, transparent input into your own judgment, never as financial advice.</div>
+    </div>
+    <h3 class="sub-title">Responsible Gambling</h3>
+    <ul class="guide-list">
+      <li>Never stake more than you can comfortably afford to lose.</li>
+      <li>Set a budget and a loss limit before you start, and stick to both regardless of how confident any single analysis appears.</li>
+      <li>A high Confidence % is a statistical estimate of relative likelihood, not a certainty — even an 80% probability means the other outcome happens roughly 1 time in 5.</li>
+      <li>If betting stops being enjoyable, or starts to feel compulsive, please reach out for support — resources like BeGambleAware (UK), the National Council on Problem Gambling helpline 1-800-GAMBLER (US), or your local equivalent are there to help.</li>
+    </ul>
+    <h3 class="sub-title">Data Privacy</h3>
+    <p>All data you enter into GabGate — team names, match history, odds, saved picks — is stored locally on your own device using browser localStorage. Nothing is transmitted to, or stored on, any external server. Clearing your browser data or tapping "Clear Fixture Log" / "Clear All Fixtures" inside the app removes it permanently.</p>
+  </section>
+
+  <div class="footer-note">GabGate v1.0 — Soccer Matchup Analyzer · Built on the Dixon-Coles Bivariate Poisson Model (1997)<br>This guide is also available inside the app itself under the Guide tab.</div>
+
+</div>
+</body>
+</html>
